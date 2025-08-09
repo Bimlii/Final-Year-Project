@@ -1,0 +1,144 @@
+[project]
+name = "cybersec-airport-checkin"
+version = "2.0.0"
+description = "Advanced AI-Powered Cybersecurity Framework for Airport Check-in Systems"
+requires-python = ">=3.11"
+dependencies = [
+    # Core Flask dependencies
+    "flask>=3.1.1",
+    "flask-sqlalchemy>=3.1.1",
+    "flask-login>=0.6.3",
+    "flask-wtf>=1.2.1",
+    "wtforms>=3.2.1",
+    "werkzeug>=3.1.3",
+    
+    # Database
+    "sqlalchemy>=2.0.41",
+    "psycopg2-binary>=2.9.10",
+    
+    # Security and validation
+    "email-validator>=2.2.0",
+    "python-dateutil>=2.9.0.post0",
+    
+    # Machine Learning and AI
+    "scikit-learn>=1.6.1",
+    "numpy>=2.2.6",
+    "pandas>=2.2.0",
+    "joblib>=1.4.0",
+    
+    # Advanced Security Features
+    "requests>=2.32.0",
+    "geoip2>=4.8.0",
+    "maxminddb>=2.2.0",
+    "cryptography>=42.0.0",
+    "bcrypt>=4.1.0",
+    "pyotp>=2.9.0",
+    
+    # Image processing and QR codes
+    "pillow>=11.2.1",
+    "qrcode>=8.2",
+    
+    # Production server
+    "gunicorn>=23.0.0",
+    
+    # Data visualization and charts
+    "plotly>=5.17.0",
+    "matplotlib>=3.8.0",
+    "seaborn>=0.13.0",
+    
+    # Network analysis
+    "netaddr>=1.0.0",
+    "dnspython>=2.4.0",
+    
+    # Performance monitoring
+    "psutil>=5.9.0",
+    "memory-profiler>=0.61.0",
+    
+    # Advanced logging
+    "structlog>=23.2.0",
+    "loguru>=0.7.0",
+    
+    # Configuration management
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.5.0",
+    
+    # API and serialization
+    "marshmallow>=3.20.0",
+    "jsonschema>=4.20.0",
+    
+    # Testing and development
+    "pytest>=7.4.0",
+    "pytest-flask>=1.3.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.12.0",
+    "flake8>=6.1.0",
+    
+    # Documentation
+    "sphinx>=7.2.0",
+    "sphinx-rtd-theme>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-flask>=1.3.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.12.0",
+    "flake8>=6.1.0",
+    "mypy>=1.8.0",
+    "pre-commit>=3.6.0",
+]
+
+production = [
+    "gunicorn>=23.0.0",
+    "psycopg2-binary>=2.9.10",
+    "redis>=5.0.0",
+    "celery>=5.3.0",
+]
+
+monitoring = [
+    "prometheus-client>=0.19.0",
+    "grafana-api>=1.0.3",
+    "elastic-apm>=6.20.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--cov=app",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--cov-report=xml",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "security: marks tests as security-related tests",
+]
